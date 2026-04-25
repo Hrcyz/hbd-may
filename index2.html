@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday May</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Mali', cursive !important;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: #8a1c4a;
+        }
+        
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fce4ec; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+        
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: bounceIn 1s forwards;
+        }
+        
+        .password-content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #d81b60;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb7c5;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+        
+        .submit-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            transition: opacity 0.8s ease;
+        }
+        
+        .welcome-message {
+            font-size: 36px;
+            color: #d81b60;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tab {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #d81b60;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-area {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .letter {
+            padding: 20px;
+            background: #fff5f7;
+            border-radius: 15px;
+            border: 2px dashed #ffb7c5;
+            cursor: pointer;
+        }
+        
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .letter.expanded .letter-content {
+            max-height: 1000px;
+        }
+        
+        .note {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #d81b60;
+        }
+
+        .heart, .teddy-bear {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h2>ใครเป็นคนทักก่อน?</h2>
+            <input type="password" class="password-input" id="passwordInput" placeholder="ใส่ชื่อตรงนี้">
+            <button class="submit-btn" id="submitPassword">แน่ใจ!</button>
+        </div>
+    </div>
+    
+    <div class="welcome-screen" id="welcomeScreen" style="display: none;">
+        <h1 class="welcome-message">ดีใจที่ได้เจอกันนะ สุขสันต์วันเกิด</h1>
+    </div>
+    
+    <div class="container" id="mainContent" style="display: none;">
+        <div class="tabs">
+            <button class="tab active" data-tab="love-letter"><span>❤️</span> HBD Message</button>
+            <button class="tab" data-tab="notes"><span>📝</span> Notes</button>
+        </div>
+        
+        <div class="content-area">
+            <div class="tab-content active" id="love-letter">
+                <div class="letter" id="loveLetter">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3 style="color: #d81b60;">ถึง เมษ!</h3>
+                        <span style="font-size: 0.8rem;">👇 Click to open</span>
+                    </div>
+                    <div class="letter-content" style="line-height: 1.8;">
+                        <p>HBD นะเจ้าเด็กอนามัย 🎮</p>
+                        <br>
+                        <p>แอบทำเซอร์ไพรส์เล็กๆให้เห็นแจ้งเตือนในเฟสว่าวันนี้วันเกิด ^_^</p>
+                        <p>ขอบคุณความกล้าของเค้าในวันนั้นที่ทำให้กล้าทักดิสไปหาจนได้มารู้จักเมษ</p>
+                        <p>ถึงเมษจะดูติ๋มๆนิ่งๆ(แถมนอนไวสุดๆ)แต่ก็น่ารักดีนะที่ได้คุยด้วยในทุกวัน</p>
+                        <p>ขอบคุณที่วันนั้นที่ตอบแชทเค้านะ</p>
+                        <br>
+                        <p>วันเกิดปีนี้ขอให้เป็นปีที่ใจดีกับเมษเยอะๆ เป็นเด็กดีของคุณแม่</p>
+                        <p>เล่นเกมชนะบ่อยๆ(อย่าลืมแบกเค้าด้วย)</p>
+                        <p>แล้วก็ขอบคุณที่เติบโตมาอย่างดีเป็นเด็กอนามัยที่น่ารักแบบนี้ไปนานๆเลย🎂</p>
+                        <p><b>เกือบลืม..ขอให้หายป่วยไวๆ นะ ✨</b></p>
+                        <br>
+                        <p align="right"><b>- มด -</b></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="notes">
+                <h2 style="margin-bottom: 20px;">เค้าอยากบอกว่า</h2>
+                <div class="note">
+                    <p>อย่าตะโกนด่า เค้าไม่อยากให้เธอโดนแม่บ่น</p>
+                </div>
+                <div class="note">
+                    <p>เมษเล่นเกมเก่งจริง เก่งทุกเกมเลยแต่อย่าเล่นเพลินจนลืมทำอย่างอื่นล่ะ</p>
+                </div>
+                <div class="note">
+                    <p>ตอนเล่นเกม อย่า ทุบ เม้าส์ ! สงสารน้องแล้วเค้าก็กลัวด้วย</p>
+                </div>
+                <div class="note">
+                    <p>ระบายอารมณ์กับอย่างอื่นที่ไม่ใช่สิ่งของ มันจะเสียของแล้วก็เจ็บตัวเอานะ</p>
+                </div>
+                <div class="note">
+                    <p>ถ้าเล่นแล้วมันหงุดหงิดก็เปลี่ยนเกม จะเล่นให้โมโหทำไมไอบื้อ</p>
+                </div>
+                 <div class="note">
+                    <p>อย่าว่าน้องเยอะบางทีเค้าฟังยังรู้สึกแย่เลย! เค้าเข้าใจว่าหวังดีแต่ลองปรับเปลี่ยนวิธีการพูดมั้ยมีอีกหลายคำพูดที่น่าฟังกว่านะ  </p>
+                </div>
+                 <div class="note">
+                    <p>เวลาเจอทีมไม่ดั่งใจท่องไว้ว่า "เราหล่อ เราเท่" อย่าเพิ่งด่าเสียงดังเค้ากลัว</p>
+                </div>
+                
+                <div class="note">
+                    <p>โมโหให้หายใจเข้าลึกๆ ฮึบบบบบ เธอทำได้</p>
+                </div>
+                <div class="note">
+                    <p>ที่บอกไปไม่รู้จะทำให้เธอรู้สึกแย่มั้ยแต่เค้าหวังดีนะ ถ้าเธอทำได้มันก็ส่งผลดีกับตัวเธอเอง (แต่เชื่อเถอะเค้าเรียนมา)</p>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+             <a href="cake.html" style="text-decoration: none;">
+                <button class="submit-btn" style="background: #ff4081; padding: 12px 30px; border-radius: 50px;">
+                    ดูของขวัญชิ้นสุดท้าย ✨🎂
+                </button>
+            </a>
+        </div>
+    </div>
+    
+    <div class="heart" style="top: 10%; left: 5%;">❤️</div>
+    <div class="teddy-bear" style="bottom: 10%; right: 5%;">🧸</div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordModal = document.getElementById('passwordModal');
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const mainContent = document.getElementById('mainContent');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitPassword = document.getElementById('submitPassword');
+            
+            submitPassword.addEventListener('click', function() {
+                if (passwordInput.value === 'มด') {
+                    passwordModal.style.opacity = '0';
+                    setTimeout(() => {
+                        passwordModal.style.display = 'none';
+                        welcomeScreen.style.display = 'flex';
+                        setTimeout(() => {
+                            welcomeScreen.style.opacity = '0';
+                            setTimeout(() => {
+                                welcomeScreen.style.display = 'none';
+                                mainContent.style.display = 'block';
+                            }, 800);
+                        }, 2500);
+                    }, 500);
+                } else {
+                    passwordInput.value = '';
+                    passwordInput.placeholder = 'ไอเมษมั่วมึงตัวปลอมหนิ';
+                    passwordInput.style.borderColor = '#ff4d4d';
+                }
+            });
+            
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === targetTab) content.classList.add('active');
+                    });
+                });
+            });
+            
+            const loveLetter = document.getElementById('loveLetter');
+            loveLetter.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+            });
+        });
+    </script>
+</body>
+</html>

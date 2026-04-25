@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Question</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* บังคับใช้ฟอนต์ Mali ทั้งหน้า */
+        * {
+            font-family: 'Mali', cursive !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec; 
+            color: #333;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .title {
+            color: #c2185b;
+            font-size: 2.2rem; /* ปรับขนาดลงนิดนึงเพื่อให้ฟอนต์ Mali ดูพอดี */
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #e91e63;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #d81b60;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .begin-button {
+            background-color: #ff4081;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .begin-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+
+        .icon-heart {
+            color: #ff4081;
+        }
+
+        .icon-star {
+            color: #f8bbd0;
+        }
+
+        .icon-row {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon-row">
+            <span class="icon icon-heart">❤</span>
+            <span class="icon icon-star">✦</span>
+            <span class="icon icon-heart">❤</span>
+        </div>
+
+        <h1 class="title">เอ๊ะ..วันนี้<br>วันพิเศษของใครน้าา??</h1>
+        
+        <p class="subtitle">แอบเตรียมอะไรบางอย่างไว้ให้ที่หน้าถัดไปแหละ<br>ตื่นเต้นมั้ยยย</p>
+        
+        <p class="description">
+            แต่ก่อนจะไป... ขอเค้าเช็กหน่อยได้มั้ยคะ<br>
+            ว่านี่คือน้องเมษตัวจริงรึเปล่า?
+        </p>
+
+        <div class="icon-row">
+            <span class="icon icon-star">✦</span>
+            <span class="icon icon-heart">❤</span>
+            <span class="icon icon-star">✦</span>
+        </div>
+
+        <a href="index2.html" style="text-decoration: none;">
+            <button class="begin-button">ใช่แย้วว น้องเมษเอง <3</button>
+        </a>
+    </div>
+
+</body>
+</html>
